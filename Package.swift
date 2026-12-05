@@ -21,35 +21,21 @@ let package = Package(
     .package(url: "https://github.com/apple/swift-log.git", from: "1.12.0")
   ],
   targets: [
-    .target(
-      name: "NeoLogger",
-      swiftSettings: [
-        .swiftLanguageMode(.v6)
-      ]
-    ),
+    .target(name: "NeoLogger"),
     .target(
       name: "NeoLoggerSwiftLog",
       dependencies: [
         "NeoLogger",
         .product(name: "Logging", package: "swift-log"),
-      ],
-      swiftSettings: [
-        .swiftLanguageMode(.v6)
       ]
     ),
     .executableTarget(
       name: "neo-logger-viewer",
-      dependencies: ["NeoLogger"],
-      swiftSettings: [
-        .swiftLanguageMode(.v6)
-      ]
+      dependencies: ["NeoLogger"]
     ),
     .executableTarget(
       name: "neo-logger-demo",
-      dependencies: ["NeoLogger"],
-      swiftSettings: [
-        .swiftLanguageMode(.v6)
-      ]
+      dependencies: ["NeoLogger"]
     ),
     .testTarget(
       name: "NeoLoggerTests",
@@ -57,9 +43,6 @@ let package = Package(
         "NeoLogger",
         "NeoLoggerSwiftLog",
         .product(name: "Logging", package: "swift-log"),
-      ],
-      swiftSettings: [
-        .swiftLanguageMode(.v6)
       ]
     ),
   ]
